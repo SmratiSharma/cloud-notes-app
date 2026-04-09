@@ -3,11 +3,26 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { AuthProvider } from "react-oidc-context";
+
+const cognitoAuthConfig = {
+  authority: "https://cognito-idp.eu-north-1.amazonaws.com/eu-north-1_IGtNv2O37",
+  client_id: "51u6obnd02bi8sngrskn2b5buq",
+  redirect_uri: "http://localhost:3000",
+  response_type: "code",
+  scope: "openid email",
+
+  onSigninCallback: () => {
+    window.history.replaceState({}, document.title, "/");
+  },
+};
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <AuthProvider {...cognitoAuthConfig}>
+      <App />
+    </AuthProvider>
   </React.StrictMode>
 );
 
